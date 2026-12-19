@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "project": "discord-chat-exporter",
+  "platforms": [
+    "linux"
+  ],
+  "groups": [],
+  "signing": "No signing required for these checks.",
+  "checks": [
+    {
+      "name": "syntax-linux",
+      "platform": "linux",
+      "level": "syntax",
+      "toolchains": {
+        "node": "24",
+        "npm": "11"
+      },
+      "command": "find . -type f '(' -name '*.mjs' -o -name '*.js' ')' -print0 | xargs -0 -n1 node --check"
+    }
+  ]
+}
