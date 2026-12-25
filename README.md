@@ -1,17 +1,17 @@
-# Discord Chat Exporter
+<h1 align="center">Discord Chat Exporter</h1>
+<p align="center">Save a Discord channel or direct message as HTML, Markdown, or JSON in Chrome or Helium.</p>
 
-A personal, dependency-free Chrome/Helium extension.
+## Load the extension
 
-Open a conversation on discord.com and click the extension icon. Choose HTML, Markdown, or JSON, optionally choose dates, and export. Empty dates export the full conversation. Dates use your local timezone; exported timestamps use UTC. Cancel stops without saving a partial archive.
+Open `chrome://extensions` or `helium://extensions`, enable **Developer mode**, and click **Load unpacked**. Select the repository folder containing `manifest.json`. No build is required.
 
-HTML is a self-contained, printable transcript with authors, timestamps, replies, reactions, embed text, and attachment links. It does not load remote assets or execute message content. Attachment links may expire; the files themselves are not bundled. JSON preserves the original Discord message objects.
+## Export a conversation
 
-The extension requests messages directly from Discord using your existing session. It does not persist credentials, contact an exporter backend, collect analytics, or require a subscription. Only activeTab and scripting permissions are needed. Discord's internal session access may change; if unavailable, reload Discord and try again. Very large conversations are collected in memory before saving.
+1. Open a channel or direct message on [discord.com](https://discord.com/) and click the extension icon.
+2. Choose **HTML** for a printable transcript, **Markdown** for plain text, or **JSON** for Discord’s original message objects.
+3. Leave both dates blank for the full conversation. To export one day, set **From** and **Through** to the same date.
+4. Click **Export conversation** to download the file. **Cancel export** stops without saving a partial file.
 
-## Development
+Dates use your local time zone. HTML and Markdown show timestamps in UTC. HTML transcripts work offline and display message content as text. Attachments are links only and may expire.
 
-Load this folder unpacked via helium://extensions. Reload the extension after changes, then refresh Discord. No install or build step.
-
-## Privacy
-
-See [PRIVACY.md](PRIVACY.md) for the local data handling and permissions policy.
+The extension uses your current Discord session. See the [privacy policy](PRIVACY.md) for permissions and local data handling.
