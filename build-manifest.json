@@ -16,6 +16,17 @@
         "npm": "11"
       },
       "command": "find . -type f '(' -name '*.mjs' -o -name '*.js' ')' -print0 | xargs -0 -n1 node --check"
+    },
+    {
+      "name": "runtime-linux",
+      "platform": "linux",
+      "level": "runtime",
+      "toolchains": {
+        "node": "24",
+        "npm": "11"
+      },
+      "command": "TZ=America/Sao_Paulo node --test tests/*.test.mjs",
+      "setup": "google-chrome --version"
     }
   ]
 }

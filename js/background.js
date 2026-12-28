@@ -1,5 +1,5 @@
 chrome.action.onClicked.addListener(async tab => {
-  if (!/^https:\/\/discord\.com\//.test(tab.url || '')) {
+  if (!/^https:\/\/discord\.com\//.test(tab.url)) {
     await chrome.action.setBadgeText({tabId: tab.id, text: 'OPEN'});
     await chrome.action.setTitle({tabId: tab.id, title: 'Open a conversation on discord.com first'});
     return;
@@ -17,6 +17,7 @@ async function discordPage(channelId, before) {
     frame.hidden = true;
     document.documentElement.append(frame);
     try { token = JSON.parse(frame.contentWindow.localStorage.getItem('token') || 'null'); }
+    catch { throw new Error('Discord session unavailable. Reload Discord and try again.'); }
     finally { frame.remove(); }
     if (!token && window.webpackChunkdiscord_app) {
       let require;
@@ -35,7 +36,8 @@ async function discordPage(channelId, before) {
     });
     if (response.status === 429) {
       const data = await response.json();
-      return {retry: Math.min(Math.max(Number(data.retry_after) || 1, 1), 60) * 1000};
+      const delay = Number(data.retry_after) * 1000;
+      return {retry: Number.isFinite(delay) ? Math.max(delay, 1000) : 1000};
     }
     if (!response.ok) throw new Error(response.status === 403 ? 'You cannot read this conversation.' : `Discord returned ${response.status}. Try again shortly.`);
     const messages = await response.json();
@@ -44,7 +46,7 @@ async function discordPage(channelId, before) {
   } catch (error) { return {error: error.message}; }
 }
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
-  if (message.type !== 'export-page' || !sender.tab || !/^https:\/\/discord\.com\/channels\//.test(sender.url || '')) return;
+  if (message.type !== 'export-page' || !sender.tab || !/^https:\/\/discord\.com\/channels\//.test(sender.url)) return;
   chrome.scripting.executeScript({target: {tabId: sender.tab.id}, world: 'MAIN', func: discordPage, args: [message.channelId, message.before || '']})
     .then(results => reply(results[0]?.result || {error: 'Reload Discord and try again.'}))
     .catch(error => reply({error: error.message}));
